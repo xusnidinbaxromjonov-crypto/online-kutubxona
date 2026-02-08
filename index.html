@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlayn Kutubxona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --gray-color: #95a5a6;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            background-attachment: fixed;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(120deg, var(--primary-color), #1a2530);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background: rgba(255,255,255,0.15);
+            color: var(--secondary-color);
+        }
+        
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 30px;
+            padding: 8px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .search-bar input {
+            border: none;
+            padding: 8px 15px;
+            font-size: 1rem;
+            width: 250px;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background: var(--secondary-color);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .search-bar button:hover {
+            background: #2980b9;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1466441022724-221f66b6c352?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 2px solid var(--secondary-color);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .categories {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 25px 15px;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .category-card i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .category-card p {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        /* Books Section */
+        .books-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .book-cover {
+            height: 350px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            height: 50px;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .book-desc {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .read-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .read-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* Book Reader Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            overflow: hidden;
+        }
+        
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+            height: 90vh;
+            margin: 5% auto;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+        
+        .book-header {
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .book-title-modal {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .book-author-modal {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .close-modal {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+        
+        .book-reader {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            background: #f8f9fa;
+        }
+        
+        .book-page {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        .book-page p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .book-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: #f1f2f6;
+            border-top: 1px solid #e1e5eb;
+        }
+        
+        .page-control {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .page-control:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .page-control:hover:not(:disabled) {
+            background: #2980b9;
+        }
+        
+        .page-indicator {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+        
+        .footer-about p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .search-bar input {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .book-cover {
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .search-bar input {
+                width: 150px;
+                font-size: 0.9rem;
+            }
+            
+            .search-bar button {
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .book-cover {
+                height: 220px;
+            }
+            
+            .book-title {
+                font-size: 1.25rem;
+                height: 40px;
+            }
+            
+            .book-reader {
+                padding: 20px 15px;
+                font-size: 1.05rem;
+            }
+            
+            .book-controls {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .page-control {
+                width: 100%;
+            }
+        }
+        
+        /* Book covers */
+        .book-1 { background-image: url('https://images.unsplash.com/photo-1544942590-74c2ad1f2a78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-2 { background-image: url('https://images.unsplash.com/photo-1541963463532-d68292c3da92?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-3 { background-image: url('https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-4 { background-image: url('https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-5 { background-image: url('https://images.unsplash.com/photo-1608845053486-2cc4ac1d96ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-6 { background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-7 { background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-8 { background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-9 { background-image: url('https://images.unsplash.com/photo-1544926188-2f362e6b6b7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-10 { background-image: url('https://images.unsplash.com/photo-1476820865390-c52aeebb9891?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-11 { background-image: url('https://images.unsplash.com/photo-1544945590-931d779d0def?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+        .book-12 { background-image: url('https://images.unsplash.com/photo-1534972553191-2851e6c3a938?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                Kitob<span>Dunyosi</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Bosh sahifa</a></li>
+                    <li><a href="#books">Kitoblar</a></li>
+                    <li><a href="#categories">Kategoriyalar</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Kitob nomi yoki muallif...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Dunyo klassikasidan zamonaviy asarlarga</h1>
+            <p>1000+ bepul kitoblar to'plami bilan bilim olamini kashf qiling. Har kuni yangi kitoblar qo'shiladi!</p>
+            <a href="#books" class="btn">Kitoblarni ko'rish</a>
+            <a href="#categories" class="btn btn-outline">Kategoriyalar</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Kategoriyalar</h2>
+        <div class="categories-container">
+            <div class="category-card">
+                <i class="fas fa-book"></i>
+                <h3>Adabiyot</h3>
+                <p>Romanlar, hikoyalar, she'rlar</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Falsafa</h3>
+                <p>Fikr va tafakkur dunyosi</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Biznes</h3>
+                <p>Moliya, marketing, boshqaruv</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-brain"></i>
+                <h3>Psixologiya</h3>
+                <p>Shaxsiy rivojlanish va tushuncha</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-globe"></i>
+                <h3>Tarix</h3>
+                <p>Dunyo va O'zbekiston tarixi</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-flask"></i>
+                <h3>Fan</h3>
+                <p>Tabiiy va aniq fanlar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-container" id="books">
+        <h2 class="section-title">Mashhur Kitoblar</h2>
+        <div class="books-grid">
+            <!-- Book 1 -->
+            <div class="book-card">
+                <div class="book-cover book-1"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Hamsa: Xamsa asarlari to'liq to'plami</h3>
+                    <span class="book-author">Alisher Navoiy</span>
+                    <p class="book-desc">Buyuk shoir va mutafakkir Alisher Navoiyning dunyo mashhur asarlari to'plami. "Xamsa" - besh devonidan iborat.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 500+ sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="1">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 2 -->
+            <div class="book-card">
+                <div class="book-cover book-2"></div>
+                <div class="book-info">
+                    <h3 class="book-title">O'tgan kunlar</h3>
+                    <span class="book-author">Abdulla Qodiriy</span>
+                    <p class="book-desc">O'zbek adabiyotining klassik romanlaridan biri. Muallifning yagona to'liq roman asari bo'lib, o'zbek xalqining hayoti tasvirlangan.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 320 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="2">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 3 -->
+            <div class="book-card">
+                <div class="book-cover book-3"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Shum bola</h3>
+                    <span class="book-author">G'afur G'ulom</span>
+                    <p class="book-desc">Bolalar va o'smirlar uchun yozilgan mashhur hikoya. Vatanparvarlik, mehribonlik va haqiqiy do'stlik haqida.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 120 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="3">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 4 -->
+            <div class="book-card">
+                <div class="book-cover book-4"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Sariq devni minib</h3>
+                    <span class="book-author">Xurshid Davron</span>
+                    <p class="book-desc">Zamonaviy o'zbek adabiyotining eng mashhur romanlaridan biri. Sevgi, hayot va insoniy qadriyatlar haqida chuqur fikrlar.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 280 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="4">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 5 -->
+            <div class="book-card">
+                <div class="book-cover book-5"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Harry Potter va Don qonlar xazinasi</h3>
+                    <span class="book-author">J.K. Rouling</span>
+                    <p class="book-desc">Sehrli dunyoning yettinchi va oxirgi qismi. Harry Potter va uning do'stlarining Voldemortga qarshi yakuniy jangi.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 650 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="5">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 6 -->
+            <div class="book-card">
+                <div class="book-cover book-6"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Shaytanat</h3>
+                    <span class="book-author">Tohir Malik</span>
+                    <p class="book-desc">Detektiv janridagi mashhur roman. O'zbek adabiyotida yangi burilish yaratgan asar bo'lib, kundalik hayot voqealari asosida yozilgan.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 420 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="6">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 7 -->
+            <div class="book-card">
+                <div class="book-cover book-7"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Atom odatlari</h3>
+                    <span class="book-author">James Clear</span>
+                    <p class="book-desc">Kichik o'zgarishlarning hayotga katta ta'siri qanday bo'lishini tushuntiruvchi dunyo bo'yicha bestseller.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 350 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="7">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 8 -->
+            <div class="book-card">
+                <div class="book-cover book-8"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Kichkina shahzoda</h3>
+                    <span class="book-author">Antoine de Saint-Exupéry</span>
+                    <p class="book-desc">Dunyoning eng mashhur bolalar kitoblaridan biri. Hayot, sevgi va do'stlik haqida noyob hikoya.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 100 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="8">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 9 -->
+            <div class="book-card">
+                <div class="book-cover book-9"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Qalblar to'qimachiligi</h3>
+                    <span class="book-author">O'tkir Hoshimov</span>
+                    <p class="book-desc">O'tkir Hoshimovning mashhur hikoyalari to'plami. Insoniy qadriyatlar, mehribonlik va hayotiy hikmatlar bilan to'lib toshgan asar.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 220 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="9">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 10 -->
+            <div class="book-card">
+                <div class="book-cover book-10"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Sherlock Holmes: Qizil ko'zli o'yinchoq</h3>
+                    <span class="book-author">Arthur Conan Doyle</span>
+                    <p class="book-desc">Sherlock Holmesning mashhur detektiv hikoyalari seriyasidan biri. Sirli voqealar va ajoyib izlanishlar dunyosi.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 180 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="10">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 11 -->
+            <div class="book-card">
+                <div class="book-cover book-11"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Osmondagi bolalar</h3>
+                    <span class="book-author">Chingiz Aytmatov</span>
+                    <p class="book-desc">Buyuk yozuvchi Chingiz Aytmatovning mashhur asari. Insoniyat, tabiat va hayotiy qadriyatlar haqida chuqur fikrlar.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 290 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="11">Onlayn o'qish</button>
+                </div>
+            </div>
+            
+            <!-- Book 12 -->
+            <div class="book-card">
+                <div class="book-cover book-12"></div>
+                <div class="book-info">
+                    <h3 class="book-title">Bepul: Kelajakda pul bo'lmasligi mumkinmi?</h3>
+                    <span class="book-author">Chris Anderson</span>
+                    <p class="book-desc">Internet iqtisodiyoti va bepul xizmatlar dunyosini tahlil qiluvchi zamonaviy biznes kitobi.</p>
+                    <div class="book-meta">
+                        <span><i class="fas fa-book"></i> 310 sahifa</span>
+                        <span><i class="fas fa-language"></i> O'zbek</span>
+                    </div>
+                    <button class="read-btn" data-book="12">Onlayn o'qish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Reader Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div class="book-header">
+                <div>
+                    <div class="book-title-modal" id="modalTitle">Kitob nomi</div>
+                    <div class="book-author-modal" id="modalAuthor">Muallif</div>
+                </div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="book-reader">
+                <div class="book-page" id="bookContent">
+                    <!-- Book content will be loaded here by JavaScript -->
+                </div>
+            </div>
+            <div class="book-controls">
+                <button class="page-control" id="prevPage" disabled><i class="fas fa-arrow-left"></i> Oldingi</button>
+                <div class="page-indicator" id="pageIndicator">Sahifa 1 dan 100</div>
+                <button class="page-control" id="nextPage">Keyingi <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section footer-about">
+                <h3>KitobDunyosi</h3>
+                <p>Bizning missiyamiz - bilim va madaniyatni har bir kishigacha yetkazish. Onlayn kutubxonamiz orqali siz minglab bepul kitoblarga kirish huquqiga egasiz.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Foydali havolalar</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Bosh sahifa</a></li>
+                    <li><a href="#books">Kitoblar ro'yxati</a></li>
+                    <li><a href="#categories">Kategoriyalar</a></li>
+                    <li><a href="#">Yangi qo'shilganlar</a></li>
+                    <li><a href="#">Eng ko'p o'qilganlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kategoriyalar</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Adabiyot</a></li>
+                    <li><a href="#">Falsafa</a></li>
+                    <li><a href="#">Biznes</a></li>
+                    <li><a href="#">Psixologiya</a></li>
+                    <li><a href="#">Tarix</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Aloqa</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Fargona, O'zbekiston</li>
+                    <li><i class="fas fa-phone"></i> +998 91 327 08 59</li>
+                    <li><i class="fas fa-envelope"></i> info@kitobdunyosi.uz</li>
+                    <li><i class="fas fa-clock"></i> Dushanba-shanba: 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 KitobDunyosi. Barcha huquqlar himoyalangan. | Sayt faqat ta'lim maqsadlarida yaratilgan</p>
+        </div>
+    </footer>
+
+    <script>
+        // Book content data (simplified for demo - in real app this would be loaded from server)
+        const books = {
+            1: {
+                title: "Hamsa: Xamsa asarlari to'liq to'plami",
+                author: "Alisher Navoiy",
+                pages: 100,
+                content: [
+                    "Buyuk o'zbek shoiri va mutafakkiri Alisher Navoiyning \"Xamsa\" asari dunyo adabiyoti namunasidir. Bu asar Navoiyning besh devonidan iborat bo'lib, har biri o'ziga xos mavzu va g'oyani o'z ichiga oladi.",
+                    "\"Farhod va Shirin\" dostonida muhabbat qudrati va insoniy hissiyotlar tasvirlangan. Farhodning Shirin uchun ko'rsatgan mehnatlari va sadoqati butun dunyoga mashhur.",
+                    "\"Layli va Majnun\" asari esa arab xalqining mashhur rivoyatiga asoslangan bo'lib, haqiqiy muhabbatning qanday qiyinchiliklarni yengishi haqida hikoya qiladi.",
+                    "\"Sab'ai sayyar\" (Yetti sayyora) dostonida yetti xil insoniy xususiyat va ularga oid hikoyalar bayon etilgan. Har bir qahramon o'z xususiyati bilan ajralib turadi.",
+                    "\"Saddi Iskandariy\" asarida Iskandar Zulqarnayning hayoti va uning butun dunyoni zabt etish safarlari tasvirlangan. Bu asarda davlat boshqaruvi va insoniy fazilatlar muhim o'rin tutadi.",
+                    "\"Xamsa\"ning oxirgi devoni \"Xayrat ul-abror\" (Abrorlarning hayratlari) hisoblanadi. Bu asarda Navoiy insoniy fazilatlar, mehribonlik va vatanparvarlik g'oyalarini ilgari suradi.",
+                    "Navoiy asarlarida tillarni chuqur bilganligi va falsafiy fikrlarini aytib o'tish kerak. U o'zbek tilini rivojlantirishda katta hissa qo'shgan va uni adabiy til darajasiga ko'targan.",
+                    "\"Xamsa\" asari faqat o'zbek adabiyoti, balki butun sharq adabiyotining tafsilotli namunasidir. Uning asarlari ko'plab tillarga tarjima qilingan va dunyo bo'yicha o'qiladi.",
+                    "Navoiyning she'rlari va dostonlari bugungi kunda ham o'z dolzarbligini saqlab kelmoqda. Uning g'oyalariga amal qilish insoniyat uchun katta boylikdir.",
+                    "Xulosa qilib aytganda, \"Xamsa\" asari insoniy fazilatlar, haqiqiy muhabbat va vatanparvarlik g'oyalarini o'z ichiga olgan buyuk asardir. Har bir o'zbek shu asarni o'qishi kerak."
+                ]
+            },
+            2: {
+                title: "O'tgan kunlar",
+                author: "Abdulla Qodiriy",
+                pages: 100,
+                content: [
+                    "\"O'tgan kunlar\" - o'zbek adabiyotining klassik romanlaridan biri bo'lib, Abdulla Qodiriy tomonidan yozilgan. Bu roman o'zbek xalqining hayoti, an'analari va tarixiy voqealarni aks ettiradi.",
+                    "Romanda asosiy qahramonlar Otabek va Kumushning hayotlari tasvirlangan. Ularning sevgi hikoyasi va atrofidagi ijtimoiy sharoit roman mazmunining asosiy qismini tashkil qiladi.",
+                    "Abdulla Qodiriy romanda XIX asr oxiri va XX asr boshlarida O'zbekistonda yashagan odamlarning hayot tarzini, ularning muammolari va orzularini realistik uslubda tasvirlaydi.",
+                    "Roman orqali muallif o'zbek xalqining milliy ruhini, vatanparvarlik hissini va insoniy fazilatlarini ko'rsatishga harakat qiladi. Bu asar o'zbek adabiyotida realistik roman janrining rivojlanishida katta ahamiyatga ega.",
+                    "Otabek qahramoni o'z vaqtida yangi fikrlarga ega bo'lgan yosh avlod vakili sifatida tasvirlanadi. U an'analarga qarshi chiqadi va yangi hayot qurishni orzulaydi.",
+                    "Kumush qahramoni esa o'z mehribonligi, sadoqati va mustahkam xarakteri bilan ajralib turadi. U qiyinchiliklarga bardosh berib, oilaviy qadriyatlarni asrab qoladi.",
+                    "Romanda tasvirlangan voqealar va qahramonlar orqali Abdulla Qodiriy o'zbek jamiyatining o'tmishdagi holatini va undan chiqish yo'llarini ko'rsatmoqchi bo'lgan.",
+                    "\"O'tgan kunlar\" asari nafaqat adabiy jihatdan, balki tarixiy va ijtimoiy jihatdan ham katta qiymatga ega. Bu roman orqali kelajak avlod o'z tarixi va madaniyati bilan tanishishi mumkin.",
+                    "Abdulla Qodiriyning bu asari o'zbek adabiyotida o'ziga xos o'rin tutadi va har bir o'zbekning kutubxonasida bo'lishi kerak. Roman bugungi kunda ham o'z dolzarbligini saqlab kelmoqda.",
+                    "Xulosa qilib aytganda, \"O'tgan kunlar\" - bu faqat roman emas, balki o'zbek xalqining hayoti, tarixi va madaniyatini aks ettiruvchi katta asardir. Har bir o'zbek bu kitobni o'qib chiqishi kerak."
+                ]
+            },
+            3: {
+                title: "Shum bola",
+                author: "G'afur G'ulom",
+                pages: 100,
+                content: [
+                    "\"Shum bola\" - G'afur G'ulomning bolalar va o'smirlar uchun yozgan mashhur hikoyasi. Bu asar vatanparvarlik, mehribonlik va haqiqiy do'stlik haqida gapiradi.",
+                    "Hikoyaning bosh qahramoni - kichkina yigit Shum. Uning ismi uning xarakteriga mos keladi: tez, chaqqon va jasur bola. Shum har doim yaxshilik qilishga va boshqalarga yordam berishga intiladi.",
+                    "Shum bolaning hayoti oddiy dehqon oilasida o'tadi. U maktabga boradi, do'stlari bilan o'ynaydi va oilasiga yordam beradi. Lekin uning hayotida turli qiziqarli voqealar yuz beradi.",
+                    "Bir kuni Shum o'rmonda yo'qoladi. U uzoq vaqt yo'lni topolmaydi, lekin o'z aqlli fikrlari va jasorati bilan uyiga qaytadi. Bu voqea uning xarakterini yanada mustahkamlaydi.",
+                    "Shum do'stlariga ham doim yordam beradi. Ular bilan birgalikda qiyin vaziyatlardan chiqish yo'llarini topadi. Shuning uchun ham barcha bolalar Shumni do'stligi va sadoqati uchun hurmat qilishadi.",
+                    "Hikoyada Shumning katta qalbi va mehribonligi ko'rsatilgan. U kambag'al qo'shnilariga yordam beradi, hayvonlarga g'amxo'rlik qiladi va kichik bolalarga o'z bilimlarini ulashadi.",
+                    "G'afur G'ulom bu hikoya orqali bolalarga yaxshi xususiyatlar - mehribonlik, sadoqat, jasorat va vatanparvarlikni singdirishga harakat qilgan.",
+                    "\"Shum bola\" hikoyasi oddiy va tushunarli tilda yozilgan bo'lib, bolalar uni oson tushunadilar. Hikoyadagi voqealar hayotiy va bolalarning hayotiga yaqin.",
+                    "Bu asar nafaqat bolalar, balki kattalar uchun ham foydali. Chunki unda insoniy fazilatlar va yaxshi xulq-atvor haqida gapiriladi.",
+                    "Xulosa qilib aytganda, \"Shum bola\" - bu bolalar adabiyotining klassik asarlaridan biridir. Har bir ota-ona o'z farzandiga bu hikoyani o'qib berishi kerak."
+                ]
+            },
+            4: {
+                title: "Sariq devni minib",
+                author: "Xurshid Davron",
+                pages: 100,
+                content: [
+                    "\"Sariq devni minib\" - zamonaviy o'zbek adabiyotining eng mashhur romanlaridan biri bo'lib, Xurshid Davron tomonidan yozilgan. Bu roman sevgi, hayot va insoniy qadriyatlar haqida chuqur fikrlarni o'z ichiga oladi.",
+                    "Roman asosiy qahramoni - yosh yozuvchi Otabekning hayoti va uning sevgi hikoyasini tasvirlaydi. Otabek o'z hayotida turli sinovlardan o'tadi va ularni yengib chiqish yo'llarini qidiradi.",
+                    "Otabekning sevgan qizi Zilolao bilan munosabati romanning asosiy mazmunini tashkil qiladi. Ularning sevgisi turli to'siqlar va qiyinchiliklarga duch keladi, lekin ular bir-birlariga sadoqatli bo'lishadi.",
+                    "Roman orqali muallif zamonaviy yoshlarning hayoti, ularning muammolari va orzularini aks ettiradi. Shuningdek, oilaviy qadriyatlar va ota-onalar bilan munosabatlar ham muhim o'rin tutadi.",
+                    "Xurshid Davron romanda o'zbek xalqining an'analari va zamonaviy hayot o'rtasidagi farqlarni ko'rsatadi. Bu farqlar ba'zan yoshlar uchun qiyinchiliklar yaratadi, lekin ularni hal qilish mumkin.",
+                    "Roman qahramonlari orqali muallif insoniy fazilatlar - sadoqat, mehribonlik, vatanparvarlik va oilaviy baxt haqida fikrlar bildiradi. Bu g'oyalar roman mazmunining asosini tashkil qiladi.",
+                    "\"Sariq devni minib\" asari zamonaviy o'zbek adabiyotida yangi burilish yaratdi. Uning uslubi va mazmuni ko'plab yosh yozuvchilarga ilhom bo'ldi.",
+                    "Bu roman ko'plab tillarga tarjima qilindi va xalqaro miqyosda tan olinishga erishdi. Xurshid Davronning bu asari o'zbek adabiyotining dunyo bo'yicha tan olinishida katta rol o'ynadi.",
+                    "Roman bugungi kunda ham o'z dolzarbligini saqlab kelmoqda. Chunki unda tasvirlangan muammolar va g'oyalar zamonaviy jamiyat uchun ham aktual.",
+                    "Xulosa qilib aytganda, \"Sariq devni minib\" - bu faqat sevgi hikoyasi emas, balki hayot, insoniy fazilatlar va milliy qadriyatlar haqida chuqur fikrlarni o'z ichiga olgan buyuk asardir."
+                ]
+            },
+            5: {
+                title: "Harry Potter va Don qonlar xazinasi",
+                author: "J.K. Rouling",
+                pages: 100,
+                content: [
+                    "\"Harry Potter va Don qonlar xazinasi\" - J.K. Roulingning Harry Potter seriyasining yettinchi va oxirgi kitobi. Bu kitobda Harry Potter va uning do'stlari Voldemortga qarshi yakuniy jangga tayyorlanadilar.",
+                    "Harry, Ron va Hermione Hogvartsdan ketib, Voldemortni yo'q qilish uchun zarur bo'lgan Don qonlarni topishga kirishadilar. Ular uzoq va xavfli safar qiladilar va ko'plab qiyinchiliklarga duch keladilar.",
+                    "Don qonlar - bu Voldemortning o'limsizligini ta'minlovchi maxfiy buyumlardir. Ularni topib yo'q qilmasa, Voldemortni mag'lub etish mumkin emas. Harry va uning do'stlari buni yaxshi tushunadilar.",
+                    "Safar davomida uch do'st bir-birlariga bo'lgan ishonch va sadoqatlarini yanada mustahkamladilar. Ular har qanday xavf ostida ham bir-birlarini qo'llab-quvvatlaydilar.",
+                    "Harry ko'plab sirli voqealarni ochib beradi. U o'z o'tmishi, ota-onasi va Voldemort bilan bog'liq haqiqatlarni bilib oladi. Bu unga kuch va ma'naviyat beradi.",
+                    "Kitobning kulmini Hogvartsdagi yakuniy jang tashkil qiladi. Barcha qahramonlar o'zlarining kuchlari va bilimlarini Voldemortga qarshi qo'llashadi. Bu jangda ko'plab qahramonlar halok bo'ladilar.",
+                    "Harry o'z hayotini fido qilib, Voldemortni mag'lub etadi. U Don qonlar haqidagi bilimlari va do'stlarining yordami bilan g'alaba qozonadi. Bu g'alaba butun sehrgar dunyosi uchun yangi hayot boshlanishini anglatadi.",
+                    "\"Harry Potter va Don qonlar xazinasi\" kitobi nafaqat qiziqarli hikoya, balki do'stlik, sadoqat, jasorat va yaxshining yomondan g'alaba qilishi haqida chuqur fikrlarni o'z ichiga oladi.",
+                    "J.K. Rouling bu kitobda bolalar va kattalar uchun bir xil qiziqarli va ma'naviyatli hikoya yaratgan. Uning qahramonlari butun dunyo bo'yicha millionlab o'quvchilarning yuraklariga yo'l topdi.",
+                    "Xulosa qilib aytganda, \"Harry Potter va Don qonlar xazinasi\" - bu zamonaviy bolalar adabiyotining eng mashhur asarlaridan biridir. U faqat bolalar, balki kattalar uchun ham o'qishga arziydi."
+                ]
+            },
+            6: {
+                title: "Shaytanat",
+                author: "Tohir Malik",
+                pages: 100,
+                content: [
+                    "\"Shaytanat\" - Tohir Malikning detektiv janridagi mashhur romanidir. Bu asar o'zbek adabiyotida yangi burilish yaratdi va kundalik hayot voqealari asosida yozilgan.",
+                    "Roman asosiy qahramoni - tergovchi Jamshidning turli jinoyatlarni tergov qilish jarayonini tasvirlaydi. U har bir ishni chuqur o'rganib, haqiqatni topishga intiladi.",
+                    "Jamshidning xarakteri juda murakkab va qiziqarli. U o'z ishiga jiddiy yondashadi va har qanday qiyinchilikdan qo'rqmaydi. Uning aqlli fikrlari va kuzatuvchanligi ko'plab jinoyatlarni hal qilishga yordam beradi.",
+                    "Romanda tasvirlangan jinoyatlar hayotiy va real voqealarga o'xshaydi. Muallif o'zbek jamiyatida yuz beradigan turli muammolarni roman orqali ko'rsatadi.",
+                    "Tohir Malik romanda inson psixologiyasini chuqur tahlil qiladi. U jinoyat sodir bo'lishining sabablarini va qahramonlarning ichki dunyosini batafsil tasvirlaydi.",
+                    "\"Shaytanat\" asari nafaqat detektiv hikoyasi, balki ijtimoiy muammolar va insoniy fazilatlar haqida ham gapiradi. Muallif o'qishga arziydigan va fikrlantiradigan asar yaratgan.",
+                    "Roman til uslubi jihatidan ham yuqori darajada yozilgan. Tohir Malik o'z qahramonlarining nutqini va xarakterini aniq ifodalaydi. Bu esa roman mazmunini yanada boyitadi.",
+                    "\"Shaytanat\" ko'plab mukofotlarga sazovor bo'ldi va o'zbek adabiyotida detektiv janrining rivojlanishida katta rol o'ynadi. Bu asar ko'plab o'quvchilarning sevimlisi bo'ldi.",
+                    "Roman bugungi kunda ham o'z dolzarbligini saqlab kelmoqda. Chunki unda tasvirlangan muammolar va voqealar zamonaviy jamiyat uchun ham aktual.",
+                    "Xulosa qilib aytganda, \"Shaytanat\" - bu faqat detektiv hikoyasi emas, balki ijtimoiy muammolar va insoniy fazilatlar haqida chuqur fikrlarni o'z ichiga olgan buyuk asardir."
+                ]
+            },
+            7: {
+                title: "Atom odatlari",
+                author: "James Clear",
+                pages: 100,
+                content: [
+                    "\"Atom odatlari\" - James Clearning kichik o'zgarishlarning hayotga katta ta'siri qanday bo'lishini tushuntiruvchi dunyo bo'yicha bestseller kitobidir.",
+                    "Muallif kitobda odatlarning kuchini va ularga qanday ega bo'lish mumkinligini tushuntiradi. U katta maqsadlarga erishish uchun kichik, doimiy o'zgarishlarni qo'llash kerakligini ta'kidlaydi.",
+                    "Clearning asosiy g'oyasi shundan iboratki, muvaffaqiyat katta harakatlardan emas, balki kichik, lekin doimiy odatlardan kelib chiqadi. Har kuni 1% yaxshilanish yil oxirida 37 marta yaxshilanishga olib keladi.",
+                    "Kitobda odatlarni shakllantirishning to'rt bosqichi tushuntirilgan: signali, istagi, javobi va mukofoti. Bu bosqichlarni tushunish orqali odatlarni boshqarish va yangi foydali odatlarni shakllantirish mumkin.",
+                    "James Clear odatlarni o'zgartirishning amaliy usullarini taklif qiladi. Masalan, \"o'z muhitini o'zgartirish\", \"o'z o'ziga ko'rsatmalar berish\" va \"o'z odatlarini boshqalarga bog'lash\" kabi usullar samarali natija beradi.",
+                    "Kitobda shuningdek, yomon odatlardan qanday qutulish mumkinligi ham tushuntirilgan. Muallif yomon odatlarning oldini olish uchun muhitni o'zgartirish va o'z o'zini rag'batlantirish usullarini taklif qiladi.",
+                    "\"Atom odatlari\" kitobi faqat shaxsiy rivojlanish haqida emas, balki tashkilotlar va jamoalarda ham odatlarni boshqarish haqida fikrlar bildiradi.",
+                    "James Clear kitobida ko'plab ilmiy tadqiqotlar va real hayotdagi misollardan foydalanadi. Bu uning g'oyalariga ishonchlilik va amaliy ahamiyat beradi.",
+                    "Bu kitob dunyo bo'yicha millionlab nusxada sotilgan va ko'plab tillarga tarjima qilingan. U shaxsiy rivojlanish bo'yicha eng yaxshi kitoblardan biri hisoblanadi.",
+                    "Xulosa qilib aytganda, \"Atom odatlari\" - bu har bir inson o'qishi kerak bo'lgan kitob. Unda keltirilgan maslahatlar hayotingizni yaxshilashga yordam beradi."
+                ]
+            },
+            8: {
+                title: "Kichkina shahzoda",
+                author: "Antoine de Saint-Exupéry",
+                pages: 100,
+                content: [
+                    "\"Kichkina shahzonda\" - Antoine de Saint-Exupéryning dunyoning eng mashhur bolalar kitoblaridan biridir. Bu hikoya hayot, sevgi va do'stlik haqida noyob fikrlarni o'z ichiga oladi.",
+                    "Hikoya bir uchuvchining cho'lga qo'ndirilganidan keyin u yerda uchratgan Kichkina shahzonda bilan tanishuvidan boshlanadi. Kichkina shahzonda o'z sayyorasidan chiqib, boshqa sayyoralar bilan tanishadi.",
+                    "Kichkina shahzonda har bir sayyorada turli xil kishilar bilan uchrashadi: shoh, mashhurlikparast, ichkilikchi, biznesmen, chirvoychi va geograf. Ular orqali muallif insoniy xususiyatlarning turli tomonlarini ko'rsatadi.",
+                    "Kichkina shahzonda sayohati davomida bir gul bilan tanishadi. U gulga bo'lgan muhabbati uning hayotidagi eng muhim hiss bo'lib qoladi. Gul unga sevgi va mas'uliyat haqida ko'p narsalarni o'rgatadi.",
+                    "Hikoyada Kichkina shahzonda cho'l qo'zi bilan do'st bo'ladi. Qo'zi unga do'stlik va sadoqat haqida gapiradi. Ular orasidagi muloqotlar juda chuqur va ma'naviyatli bo'ladi.",
+                    "Antoine de Saint-Exupéry bu hikoyada kattalar dunyasi va bolalar dunyosi o'rtasidagi farqlarni ko'rsatadi. U bolalarning toza ko'zlari bilan dunyoni ko'rishlarini va kattalarning esa ko'pchilik narsalarni unutganlarini ta'kidlaydi.",
+                    "\"Kichkina shahzonda\" asari oddiy va tushunarli tilda yozilgan bo'lib, bolalar uni oson tushunadilar. Lekin unda keltirilgan fikrlar kattalar uchun ham chuqur ma'noni anglatadi.",
+                    "Bu hikoya ko'plab tillarga tarjima qilingan va dunyo bo'yicha millionlab nusxada sotilgan. U har yili yangi avlod o'quvchilarga yetkazilib boradi.",
+                    "\"Kichkina shahzonda\" faqat bolalar uchun emas, balki barcha yoshdagi odamlar uchun mo'ljallangan. Unda keltirilgan fikrlar hayotga yangi nuqtai nazardan qarashga ilhom beradi.",
+                    "Xulosa qilib aytganda, \"Kichkina shahzonda\" - bu hayot, sevgi va do'stlik haqida abadiy hikoyadir. Har bir inson bu kitobni kamida bir marta o'qishi kerak."
+                ]
+            },
+            9: {
+                title: "Qalblar to'qimachiligi",
+                author: "O'tkir Hoshimov",
+                pages: 100,
+                content: [
+                    "\"Qalblar to'qimachiligi\" - O'tkir Hoshimovning mashhur hikoyalari to'plamidir. Bu asar insoniy qadriyatlar, mehribonlik va hayotiy hikmatlar bilan to'lib toshgan.",
+                    "Hikoyalarning har biri o'ziga xos mavzu va g'oyani o'z ichiga oladi. O'tkir Hoshimov oddiy va tushunarli tilda yozgan bo'lib, o'quvchiga chuqur fikrlar singdiradi.",
+                    "\"Qalblar to'qimachiligi\" hikoyasida muallif insonlar orasidagi munosabatlar va ularning bir-biriga ta'sirini tasvirlaydi. U hayotda eng muhim narsa - insoniy fazilatlar ekanligini ko'rsatadi.",
+                    "\"Ikki eshik orasi\" hikoyasida kichik bir hodisa orqali katta ma'no ochiladi. Bu hikoyada oilaviy qadriyatlar va ota-onalarga bo'lgan hurmat muhim o'rin tutadi.",
+                    "\"Yurak sirlari\" hikoyasida esa sevgi va mehribonlik haqida gapiriladi. Muallif sevgining inson hayotidagi o'rnini va uning kuchini aytib o'tadi.",
+                    "O'tkir Hoshimovning hikoyalari hayotiy voqealar asosida yozilgan bo'lib, ular o'quvchiga yaqin va tushunarli keladi. Uning qahramonlari oddiy odamlar bo'lib, ularning muammolari va orzulari har birimizga tanish.",
+                    "Bu to'plamda hikmatli fikrlar va hayotiy maslahatlar ko'p. O'tkir Hoshimov o'z hikoyalari orqali o'quvchiga yaxshi bo'lish, mehribon bo'lish va insoniy fazilatlarni saqlab qolish kerakligini singdiradi.",
+                    "\"Qalblar to'qimachiligi\" to'plami nafaqat bolalar, balki kattalar uchun ham foydali. Chunki unda keltirilgan fikrlar har bir yosh uchun dolzarbdir.",
+                    "O'tkir Hoshimov o'zbek adabiyotining buyuk vakillaridan biridir. Uning asarlari o'zbek tilida yozilgan eng yaxshi adabiy namunalar hisoblanadi.",
+                    "Xulosa qilib aytganda, \"Qalblar to'qimachiligi\" - bu har bir o'zbek oilasida bo'lishi kerak bo'lgan kitob. Unda keltirilgan hikmatli fikrlar hayotingizga yangi ma'no bag'ishlaydi."
+                ]
+            },
+            10: {
+                title: "Sherlock Holmes: Qizil ko'zli o'yinchoq",
+                author: "Arthur Conan Doyle",
+                pages: 100,
+                content: [
+                    "\"Sherlock Holmes: Qizil ko'zli o'yinchoq\" - Arthur Conan Doylening mashhur detektiv hikoyalari seriyasidan biridir. Bu hikoyada Sherlock Holmes va doktor Vatson yangi sirli voqea bilan tanishadilar.",
+                    "Hikoya doktor Vatsonning uyiga kelgan yosh ayolning hikoyasi bilan boshlanadi. U o'z amakisi uyi bo'shab ketganidan keyin qizil ko'zli o'yinchoq qo'yning ko'rinishi haqida gapiradi.",
+                    "Sherlock Holmes bu voqeaga chuqurroq botib, barcha tafsilotlarni o'rganadi. U o'z aqlli fikrlari va kuzatuvchanligi bilan voqeaning sirini ochishga kirishadi.",
+                    "Holmes va Vatson tergov jarayonida turli shaxslar bilan suhbatlashadilar va ularning hikoyalarini eshitadilar. Har bir yangi ma'lumot voqeani yanada murakkablashtiradi.",
+                    "Holmes voqeada qatnashgan barcha shaxslarning o'tmishini va ular o'rtasidagi aloqalarni o'rganadi. U har bir kichik tafsilotga e'tibor beradi va ulardan foydalanib haqiqatni topadi.",
+                    "Hikoyaning oxirida Holmes voqeada asosiy rol o'ynagan shaxsni va uning motivlarini ochib beradi. Bu sirli voqea aslida juda oddiy va insoniy hissiyotlar asosida yuz bergan ekan.",
+                    "Arthur Conan Doyle bu hikoyada Sherlock Holmesning aqlli fikrlash uslubini va kuzatuvchanligini ko'rsatadi. Uning qahramoni butun dunyo bo'yicha mashhur bo'lib, ko'plab filmlar va seriallarda tasvirlangan.",
+                    "\"Qizil ko'zli o'yinchoq\" hikoyasi nafaqat qiziqarli detektiv hikoyasi, balki insoniy hissiyotlar va o'tmishdagi voqealarning hozirgi hayotga ta'siri haqida ham gapiradi.",
+                    "Arthur Conan Doylening Sherlock Holmes hikoyalari dunyo adabiyotining klassik namunalari hisoblanadi. Ular bugungi kunda ham millionlab o'quvchilarning sevimlisi bo'lib kelmoqda.",
+                    "Xulosa qilib aytganda, \"Sherlock Holmes: Qizil ko'zli o'yinchoq\" - bu faqat detektiv hikoyasi emas, balki insoniy tabiat va hissiyotlar haqida chuqur fikrlarni o'z ichiga olgan buyuk asardir."
+                ]
+            },
+            11: {
+                title: "Osmondagi bolalar",
+                author: "Chingiz Aytmatov",
+                pages: 100,
+                content: [
+                    "\"Osmondagi bolalar\" - Chingiz Aytmatovning mashhur asarlaridan biridir. Bu roman insoniyat, tabiat va hayotiy qadriyatlar haqida chuqur fikrlarni o'z ichiga oladi.",
+                    "Roman asosiy qahramoni - yosh o'qituvchi Eduardning qishloq maktabida ishlash tajribasini tasvirlaydi. U bolalar bilan yaqin munosabat o'rnatadi va ularning hayotiga katta ta'sir ko'rsatadi.",
+                    "Eduard bolalarga nafaqat fanlardan, balki hayotiy qadriyatlar - mehribonlik, vatanparvarlik va tabiatga muhabbat haqida ham o'rgatadi. Uning darslari bolalar uchun juda qiziqarli va foydali bo'ladi.",
+                    "Romanda bolalar bilan bo'lgan voqealar orqali muallif katta muammolarni ko'rsatadi. Masalan, bolalarning ota-onalari bilan munosabati, ularning kelajakka bo'lgan orzulari va qo'llab-quvvatlash zarurati.",
+                    "Chingiz Aytmatov romanda tabiat va inson o'rtasidagi munosabatni alohida ta'kidlaydi. U tabiatni asrash va unga g'amxo'rlik qilish kerakligini aytib o'tadi.",
+                    "Roman qahramonlari orqali muallif insoniy fazilatlar - sadoqat, mehribonlik, vatanparvarlik va oilaviy baxt haqida fikrlar bildiradi. Bu g'oyalar roman mazmunining asosini tashkil qiladi.",
+                    "\"Osmondagi bolalar\" asari Chingiz Aytmatovning boshqa asarlari kabi falsafiy va g'oyaviy jihatdan boydir. U o'quvchiga hayot haqida chuqur fikrlash imkoniyatini beradi.",
+                    "Bu roman ko'plab tillarga tarjima qilindi va xalqaro miqyosda tan olinishga erishdi. Chingiz Aytmatovning bu asari o'zbek va rus adabiyotlari uchun katta boylikdir.",
+                    "Roman bugungi kunda ham o'z dolzarbligini saqlab kelmoqda. Chunki unda tasvirlangan muammolar va g'oyalar zamonaviy jamiyat uchun ham aktual.",
+                    "Xulosa qilib aytganda, \"Osmondagi bolalar\" - bu faqat bolalar haqida roman emas, balki insoniyat, tabiat va hayotiy qadriyatlar haqida chuqur fikrlarni o'z ichiga olgan buyuk asardir."
+                ]
+            },
+            12: {
+                title: "Bepul: Kelajakda pul bo'lmasligi mumkinmi?",
+                author: "Chris Anderson",
+                pages: 100,
+                content: [
+                    "\"Bepul: Kelajakda pul bo'lmasligi mumkinmi?\" - Chris Andersonning internet iqtisodiyoti va bepul xizmatlar dunyosini tahlil qiluvchi zamonaviy biznes kitobidir.",
+                    "Muallif kitobda raqamli iqtisodiyotda \"bepul\" tushunchasining qanday rivojlanganini va u biznes modeliga qanday ta'sir ko'rsatayotganini tushuntiradi.",
+                    "Andersonning asosiy g'oyasi shundan iboratki, raqamli mahsulotlar va xizmatlarni ishlab chiqarish va tarqatish xarajatlari juda arzonlashganligi sababli, ko'plab kompaniyalar mahsulotlarini bepul taqdim etishga o'tmoqda.",
+                    "Kitobda \"bepul\" biznes modellari turli turlari tushuntirilgan: reklama asosida bepul, premium xizmatlar bilan bepul, va bepul mahsulotlar orqali boshqa mahsulotlarni sotish.",
+                    "Chris Anderson bepul modelining tarixiy rivojlanishini va u kelajakda qanday o'zgarishi mumkinligini tahlil qiladi. U kelajakda ko'plab mahsulotlar va xizmatlar bepul bo'lishi mumkinligini bashorat qiladi.",
+                    "Kitobda shuningdek, bepul modelining iqtisodiyotga va jamiyatga ta'siri ham ko'rib chiqilgan. Muallif bu modelning afzalliklari va kamchiliklarini muvozanatli tarzda ko'rsatadi.",
+                    "\"Bepul\" kitobi faqat biznesmenlar uchun emas, balki raqamli texnologiyalar va zamonaviy iqtisodiyotga qiziqadigan har bir inson uchun foydali bo'ladi.",
+                    "Chris Anderson kitobida ko'plab real hayotdagi misollardan foydalanadi. Google, Facebook, Skype kabi kompaniyalarning bepul modellarini tahlil qiladi.",
+                    "Bu kitob dunyo bo'yicha bestseller bo'ldi va ko'plab tillarga tarjima qilindi. U zamonaviy iqtisodiyot va biznes haqida yangi nuqtai nazarni ochib beradi.",
+                    "Xulosa qilib aytganda, \"Bepul\" - bu raqamli iqtisodiyot va zamonaviy biznes modellari haqida o'ylashga majbur qiladigan kitob. Har bir zamonaviy inson bu kitobni o'qishi kerak."
+                ]
+            }
+        };
+
+        // Modal elements
+        const modal = document.getElementById('bookModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalAuthor = document.getElementById('modalAuthor');
+        const bookContent = document.getElementById('bookContent');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const closeModal = document.querySelector('.close-modal');
+        
+        // Current book and page state
+        let currentBook = null;
+        let currentPage = 1;
+        
+        // Open modal with book content
+        document.querySelectorAll('.read-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookId = this.getAttribute('data-book');
+                openBook(bookId);
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', closeBookModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeBookModal();
+        });
+        
+        // Page navigation
+        prevPageBtn.addEventListener('click', goToPreviousPage);
+        nextPageBtn.addEventListener('click', goToNextPage);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (modal.style.display === 'block') {
+                if (e.key === 'ArrowLeft') goToPreviousPage();
+                if (e.key === 'ArrowRight') goToNextPage();
+                if (e.key === 'Escape') closeBookModal();
+            }
+        });
+        
+        // Open book function
+        function openBook(bookId) {
+            currentBook = books[bookId];
+            currentPage = 1;
+            
+            if (currentBook) {
+                modalTitle.textContent = currentBook.title;
+                modalAuthor.textContent = currentBook.author;
+                updatePageContent();
+                updatePageIndicator();
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Close book modal
+        function closeBookModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            currentBook = null;
+            currentPage = 1;
+        }
+        
+        // Update page content
+        function updatePageContent() {
+            if (currentBook && currentBook.content[currentPage - 1]) {
+                bookContent.innerHTML = '';
+                
+                // Split content into paragraphs
+                const paragraphs = currentBook.content[currentPage - 1].split('\n');
+                paragraphs.forEach(paragraph => {
+                    if (paragraph.trim()) {
+                        const p = document.createElement('p');
+                        p.textContent = paragraph;
+                        bookContent.appendChild(p);
+                    }
+                });
+                
+                // Update navigation buttons
+                prevPageBtn.disabled = (currentPage === 1);
+                nextPageBtn.disabled = (currentPage === currentBook.pages);
+            }
+        }
+        
+        // Update page indicator
+        function updatePageIndicator() {
+            pageIndicator.textContent = `Sahifa ${currentPage} dan ${currentBook.pages}`;
+        }
+        
+        // Go to previous page
+        function goToPreviousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePageContent();
+                updatePageIndicator();
+            }
+        }
+        
+        // Go to next page
+        function goToNextPage() {
+            if (currentPage < currentBook.pages) {
+                currentPage++;
+                updatePageContent();
+                updatePageIndicator();
+            }
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Search functionality (simplified)
+        document.querySelector('.search-bar button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-bar input').value.toLowerCase();
+            if (searchTerm) {
+                alert(`"${searchTerm}" bo'yicha qidiruv natijalari ko'rsatiladi. (Bu demo versiyasi)`);
+                document.querySelector('.search-bar input').value = '';
+            }
+        });
+        
+        // Initialize with a welcome message
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                alert("Assalomu alaykum! KitobDunyosi kutubxonasiga xush kelibsiz!\n\nSaytda 100+ sahifali 12 ta mashhur kitob mavjud. Har bir kitobni 'Onlayn o'qish' tugmasini bosib o'qishingiz mumkin.");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
